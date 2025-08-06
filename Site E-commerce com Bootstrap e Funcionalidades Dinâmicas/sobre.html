@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre Nós - Florida Flores</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <link rel="Icon" type="image/x-icon" href="img/Logo.png">
+
+</head>
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-primary fixed-top shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand text-white fw-bold" href="index.html">
+        <i class="fa-solid fa-seedling"></i> Florida Flores
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link text-white" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link text-white active" href="sobre.html">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="contato.html">Contato</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="ajuda.html">Ajuda</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="login.html">Login</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="patrocinados.html">Patrocinados</a></li>
+          <li class="nav-item">
+            <a class="nav-link position-relative text-white" href="carrinho.html">
+              <i class="fa-solid fa-cart-shopping"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="carrinho-contador">0</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <button id="toggleDark" class="btn btn-outline-light btn-sm ms-3">🌙</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container mt-5 pt-5">
+    <h1 class="text-center text-primary mb-4">Conheça mais sobre a Florida Flores!</h1>
+    <div class="row align-items-center">
+      <div class="col-md-6 mb-4">
+        <img src="img/ImgSobre.png" class="img-fluid rounded shadow" alt="Foto de flores">
+      </div>
+      <div class="col-md-6">
+        <p>
+          <strong>Bem-vindo à Florida Flores — sua floricultura online onde beleza, natureza e carinho florescem juntos.</strong> Nascemos do amor de verdadeiros apaixonados por flores, com a missão de transformar cada entrega em um gesto de emoção e delicadeza.
+        </p>
+        <p>
+          Trabalhamos exclusivamente com flores frescas, cultivadas de forma sustentável e cuidadosamente arranjadas à mão por nossos floristas. Cada composição é pensada para encantar — seja em ocasiões especiais, na decoração de ambientes ou como forma de demonstrar afeto genuíno.
+        </p>
+        <p>
+          Entregamos para todo o Brasil com agilidade, embalagens caprichadas e atendimento acolhedor. Porque para nós, cada flor carrega uma história — e queremos ajudar você a contar a sua com sensibilidade e estilo.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-light text-center py-3 mt-5">
+    <p class="mb-0">&copy; 2025 Florida Flores. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Modo escuro -->
+  <script>
+    document.getElementById('toggleDark').addEventListener('click', () => {
+      document.body.classList.toggle('bg-dark');
+      document.body.classList.toggle('text-white');
+    });
+  </script>
+</body>
+</html>

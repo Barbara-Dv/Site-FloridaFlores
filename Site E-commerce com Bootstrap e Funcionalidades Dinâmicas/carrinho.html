@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrinho - Florida Flores</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="icon" type="image/png" href="img/Logo.png">
+</head>
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">
+        <i class="fa-solid fa-seedling"></i> Florida Flores
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link text-white" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="sobre.html">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="contato.html">Contato</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="ajuda.html">Ajuda</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="login.html">Login</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="patrocinados.html">Patrocinados</a></li>
+          <li class="nav-item">
+            <a class="nav-link position-relative text-white" href="carrinho.html">
+              <i class="fa-solid fa-cart-shopping"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="carrinho-contador">0</span>
+            </a>
+          </li>
+          <li class="nav-item ms-3">
+            <button id="toggleDark" class="btn btn-outline-light btn-sm">🌙</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div style="margin-top: 70px;"></div>
+
+  <!-- Carrinho -->
+  <main class="container">
+    <h2 class="text-center text-primary mb-4">Seu Carrinho</h2>
+
+    <div id="carrinho-vazio" class="alert alert-info text-center d-none">
+      Seu carrinho está vazio.
+    </div>
+
+    <div class="table-responsive">
+      <table class="table align-middle table-bordered d-none" id="tabela-carrinho">
+        <thead class="table-primary">
+          <tr>
+            <th>Produto</th>
+            <th>Preço</th>
+            <th>Quantidade</th>
+            <th>Total</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="itens-carrinho"></tbody>
+      </table>
+    </div>
+
+    <div id="total-geral-container" class="mt-3 text-end d-none">
+      <label for="parcelas" class="form-label">Parcelar em:</label>
+      <select id="parcelas" class="form-select form-select-sm w-auto d-inline-block mb-2" onchange="atualizarParcelamento()">
+        <option value="1">1x sem juros</option>
+        <option value="2">2x</option>
+        <option value="3">3x</option>
+        <option value="6">6x</option>
+        <option value="12">12x</option>
+      </select>
+      <h5>Total: <span class="text-success" id="total-geral">R$ 0,00</span></h5>
+      <p class="text-muted" id="valor-parcela"></p>
+      <button class="btn btn-success mt-2" data-bs-toggle="modal" data-bs-target="#modalPagamento">Finalizar Compra</button>
+    </div>
+  </main>
+
+  <!-- Pagamento -->
+  <div class="modal fade" id="modalPagamento" tabindex="-1" aria-labelledby="modalPagamentoLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="formPagamento">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalPagamentoLabel">Forma de Pagamento</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+          </div>
+          <div class="modal-body">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="pagamento" id="pagamento1" value="Cartão de Crédito" required>
+              <label class="form-check-label" for="pagamento1">Cartão de Crédito</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="pagamento" id="pagamento2" value="Boleto">
+              <label class="form-check-label" for="pagamento2">Boleto</label>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="radio" name="pagamento" id="pagamento3" value="Pix">
+              <label class="form-check-label" for="pagamento3">Pix</label>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-primary" type="submit">Confirmar Pagamento</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-light text-center py-3 mt-4">
+    <p class="mb-0">&copy; 2025 Florida Flores. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JS Carrinho -->
+  <script>
+    document.getElementById('toggleDark').addEventListener('click', () => {
+      document.body.classList.toggle('bg-dark');
+      document.body.classList.toggle('text-white');
+    });
+
+    let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+
+    function atualizarCarrinho() {
+      const tbody = document.getElementById('itens-carrinho');
+      const tabela = document.getElementById('tabela-carrinho');
+      const vazio = document.getElementById('carrinho-vazio');
+      const totalContainer = document.getElementById('total-geral-container');
+      const totalEl = document.getElementById('total-geral');
+      const valorParcela = document.getElementById('valor-parcela');
+      const contador = document.getElementById('carrinho-contador');
+
+      const totalItens = carrinho.reduce((soma, item) => soma + item.quantidade, 0);
+      contador.innerText = totalItens;
+
+      if (carrinho.length === 0) {
+        tabela.classList.add('d-none');
+        vazio.classList.remove('d-none');
+        totalContainer.classList.add('d-none');
+        return;
+      }
+
+      tbody.innerHTML = '';
+      let total = 0;
+      carrinho.forEach((item, i) => {
+        const subtotal = item.preco * item.quantidade;
+        total += subtotal;
+        tbody.innerHTML += `
+          <tr>
+            <td>${item.produto}</td>
+            <td>R$ ${item.preco.toFixed(2)}</td>
+            <td class="text-center">${item.quantidade}</td>
+            <td>R$ ${subtotal.toFixed(2)}</td>
+            <td class="text-center">
+              <div class="btn-group btn-group-sm" role="group">
+                <button class="btn btn-outline-secondary" onclick="alterarQuantidade(${i}, -1)">-</button>
+                <button class="btn btn-outline-secondary" onclick="alterarQuantidade(${i}, 1)">+</button>
+                <button class="btn btn-outline-danger" onclick="removerProduto(${i})"><i class="fas fa-trash-alt"></i></button>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+
+      totalEl.innerText = `R$ ${total.toFixed(2)}`;
+      atualizarParcelamento(total);
+
+      tabela.classList.remove('d-none');
+      vazio.classList.add('d-none');
+      totalContainer.classList.remove('d-none');
+
+      localStorage.setItem('carrinho', JSON.stringify(carrinho));
+    }
+
+    function alterarQuantidade(index, delta) {
+      carrinho[index].quantidade += delta;
+      if (carrinho[index].quantidade <= 0) removerProduto(index);
+      atualizarCarrinho();
+    }
+
+    function removerProduto(index) {
+      carrinho.splice(index, 1);
+      atualizarCarrinho();
+    }
+
+    function atualizarParcelamento(total = null) {
+      const totalGeral = total ?? carrinho.reduce((t, item) => t + item.preco * item.quantidade, 0);
+      const parcelas = parseInt(document.getElementById('parcelas').value);
+      const valorParcela = totalGeral / parcelas;
+      document.getElementById('valor-parcela').innerText = `Em ${parcelas}x de R$ ${valorParcela.toFixed(2)} sem juros`;
+    }
+
+    document.getElementById('parcelas').addEventListener('change', () => atualizarParcelamento());
+
+    document.getElementById('formPagamento').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const metodo = this.pagamento.value;
+      alert(`Pagamento selecionado: ${metodo}. Obrigado pela sua compra!`);
+      carrinho = [];
+      atualizarCarrinho();
+      bootstrap.Modal.getInstance(document.getElementById('modalPagamento')).hide();
+    });
+
+    atualizarCarrinho();
+  </script>
+</body>
+</html>
